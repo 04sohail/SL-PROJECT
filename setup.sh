@@ -8,7 +8,8 @@ command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
 export PATH="$HOME/.local/bin:$PATH"
 
 # 2. env in ./venv (gitignored)
-uv venv --python 3.11 venv
+export UV_HTTP_TIMEOUT=600 UV_HTTP_RETRIES=10
+[ -d venv ] || uv venv --python 3.11 venv
 # shellcheck disable=SC1091
 source venv/bin/activate
 
