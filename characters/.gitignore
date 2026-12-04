@@ -1,0 +1,10 @@
+# Blender temporary files
+*.blend1
+*.blend@
+*.tmp
+
+# Generated renders and caches
+renders/*.exr
+cache/
+__pycache__/
+*.pyc
