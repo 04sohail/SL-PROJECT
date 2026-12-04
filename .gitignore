@@ -1,0 +1,10 @@
+poc/venv/
+poc/raw/
+poc/library/
+poc/files.txt
+poc/static/out/
+__pycache__/
+*.pyc
+*.bak
+# third-party video (Kara) and research-licence data are not redistributed
+a0b30805-*.mp4
