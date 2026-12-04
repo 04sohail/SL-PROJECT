@@ -125,27 +125,28 @@ hair, pants = mat("hair", HAIR, .45), mat("pants", PANTS, .8)
 
 # body
 tube("pants", (0, 0, .78), .20, .115, .46, pants, "hips")
-tube("torso", (0, 0, 1.24), .195, .115, .56, shirt, "spine")
-sphere("collar", (0, 0, 1.52), (.07, .07, .035), shirt, "chest")
-capsule("neck", (0, 0, 1.50), (0, 0, 1.64), .048, skin, "neck")
+sphere("torso", (0, 0, 1.22), (.20, .12, .33), shirt, "spine", seg=40)
+sphere("shoulders", (0, 0, 1.43), (.235, .105, .10), shirt, "chest", seg=32)
+sphere("collar", (0, 0, 1.53), (.085, .08, .035), shirt, "chest")
+capsule("neck", (0, 0, 1.50), (0, 0, 1.60), .060, skin, "neck")
 
 # head (cartoon proportions: big head)
-HC = Vector((0, 0, 1.78))
-sphere("head", HC, (.135, .125, .15), skin, "head", seg=40)
+HC = Vector((0, 0, 1.72))
+sphere("head", HC, (.150, .138, .165), skin, "head", seg=40)
 for sx in (1, -1):
-    sphere(f"ear{sx}", HC + Vector((sx * .135, .0, -.01)), (.02, .018, .035), skin, "head")
-    sphere(f"eye{sx}", HC + Vector((sx * .050, -.108, .02)), (.030, .018, .036), mat("white", WHITE, .3), "head")
-    sphere(f"pupil{sx}", HC + Vector((sx * .050, -.122, .02)), (.017, .008, .024), mat("dark", DARK, .2), "head")
-    sphere(f"brow{sx}", HC + Vector((sx * .052, -.112, .075)), (.034, .010, .008), hair, "head", seg=12)
-    sphere(f"cheek{sx}", HC + Vector((sx * .085, -.095, -.035)), (.022, .008, .015), mat("blush", srgb(240, 140, 110), .8), "head", seg=12)
-sphere("nose", HC + Vector((0, -.125, -.012)), (.016, .014, .014), skin, "head", seg=14)
-sphere("mouth", HC + Vector((0, -.112, -.062)), (.032, .010, .013), mat("lip", LIP, .5), "jaw", seg=16)
+    sphere(f"ear{sx}", HC + Vector((sx * .150, .0, -.01)), (.022, .020, .038), skin, "head")
+    sphere(f"eye{sx}", HC + Vector((sx * .050, -.120, .02)), (.033, .018, .040), mat("white", WHITE, .3), "head")
+    sphere(f"pupil{sx}", HC + Vector((sx * .050, -.135, .02)), (.019, .008, .027), mat("dark", DARK, .2), "head")
+    sphere(f"brow{sx}", HC + Vector((sx * .052, -.125, .082)), (.038, .010, .009), hair, "head", seg=12)
+    sphere(f"cheek{sx}", HC + Vector((sx * .095, -.105, -.040)), (.022, .008, .015), mat("blush", srgb(240, 140, 110), .8), "head", seg=12)
+sphere("nose", HC + Vector((0, -.138, -.014)), (.018, .015, .015), skin, "head", seg=14)
+sphere("mouth", HC + Vector((0, -.125, -.068)), (.036, .010, .014), mat("lip", LIP, .5), "jaw", seg=16)
 # hair: cap + fringe + sides
-sphere("hair_cap", HC + Vector((0, .018, .035)), (.143, .135, .135), hair, "head", seg=40)
+sphere("hair_cap", HC + Vector((0, .020, .040)), (.158, .150, .150), hair, "head", seg=40)
 for i, x in enumerate((-.07, -.025, .025, .07)):
-    sphere(f"fringe{i}", HC + Vector((x, -.098, .105 - abs(x) * .25)), (.040, .028, .030), hair, "head", seg=14)
+    sphere(f"fringe{i}", HC + Vector((x, -.110, .120 - abs(x) * .25)), (.046, .030, .033), hair, "head", seg=14)
 for sx in (1, -1):
-    sphere(f"hairside{sx}", HC + Vector((sx * .125, .0, .03)), (.028, .06, .075), hair, "head", seg=16)
+    sphere(f"hairside{sx}", HC + Vector((sx * .140, .0, .03)), (.030, .068, .085), hair, "head", seg=16)
 
 # arms, sleeves, hands
 for side, suf in (("L", ".L"), ("R", ".R")):
@@ -181,14 +182,14 @@ bg = bpy.context.object; bg.name = "Backdrop"; bg.scale = (9, 6, 1)
 m = bpy.data.materials.new("bg"); m.use_nodes = True
 nt = m.node_tree; nt.nodes.clear()
 tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping")
-mp.inputs["Rotation"].default_value = (0, 0, math.radians(45)); mp.inputs["Scale"].default_value = (9, 9, 9)
+mp.inputs["Rotation"].default_value = (0, 0, math.radians(45)); mp.inputs["Scale"].default_value = (5, 5, 5)
 br = nt.nodes.new("ShaderNodeTexBrick")
-br.inputs["Color1"].default_value = (.20, .22, .26, 1); br.inputs["Color2"].default_value = (.215, .235, .275, 1)
-br.inputs["Mortar"].default_value = (.17, .19, .23, 1); br.inputs["Mortar Size"].default_value = .02
+br.inputs["Color1"].default_value = (.30, .33, .39, 1); br.inputs["Color2"].default_value = (.38, .42, .50, 1)
+br.inputs["Mortar"].default_value = (.20, .22, .27, 1); br.inputs["Mortar Size"].default_value = .03
 br.inputs["Scale"].default_value = 1.0
 gr = nt.nodes.new("ShaderNodeTexGradient"); cr = nt.nodes.new("ShaderNodeValToRGB")
 cr.color_ramp.elements[0].color = (.55, .6, .68, 1); cr.color_ramp.elements[1].color = (.25, .28, .34, 1)
-mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.inputs["Factor"].default_value = .35
+mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.inputs["Factor"].default_value = .6
 em = nt.nodes.new("ShaderNodeBsdfDiffuse"); out = nt.nodes.new("ShaderNodeOutputMaterial")
 mp2 = nt.nodes.new("ShaderNodeMapping"); mp2.inputs["Rotation"].default_value = (0, 0, math.radians(90))
 L = nt.links.new
@@ -213,8 +214,8 @@ scene.world.node_tree.nodes["Background"].inputs[0].default_value = (.25, .27, .
 scene.world.node_tree.nodes["Background"].inputs[1].default_value = .6
 
 cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); scene.collection.objects.link(cam)
-cam.data.lens = 70
-cam.location = (0, -3.9, 1.50); cam.rotation_euler = (math.radians(90), 0, 0)
+cam.data.lens = 50
+cam.location = (0, -4.6, 1.30); cam.rotation_euler = (math.radians(90), 0, 0)
 scene.camera = cam
 
 # ---------------- render ----------------
