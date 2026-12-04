@@ -1,7 +1,7 @@
 import bpy
 from mathutils import Vector
 
-blend = "characters/female_avatar/female_avatar_skin.blend"
+blend = "characters/female_avatar/female_avatar_styled.blend"
 
 bpy.ops.wm.open_mainfile(filepath=blend)
 
