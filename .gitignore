@@ -1,7 +1,6 @@
 poc/venv/
 poc/raw/
 poc/library/
-poc/files.txt
 poc/static/out/
 __pycache__/
 *.pyc
